@@ -10,7 +10,6 @@ import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -22,9 +21,9 @@ import org.firstinspires.ftc.teamcode.MecanumDrive;
 import org.firstinspires.ftc.teamcode.PinpointDrive;
 
 @Config
-@Autonomous(name = "LM3 Blue FAR", group = "Autonomous")
+@Autonomous(name = "LQT Blue Far Cycle", group = "Autonomous")
 
-public class lm3blueFAR extends LinearOpMode {
+public class LQTBLUEFARCYCLE extends LinearOpMode {
 
     public static class ShooterIntake {
 
@@ -245,22 +244,30 @@ public class lm3blueFAR extends LinearOpMode {
                         .stopAndAdd(shoot.intakeOn())     //intake on
                         .stopAndAdd(shoot.transferClose())    //transfer close
                         .setTangent(180)
-                        .splineToLinearHeading(new Pose2d(38,-21, Math.toRadians(270)), Math.toRadians(-90)) //first row pickup
-                        .strafeToLinearHeading(new Vector2d(38,-60  ), Math.toRadians(270))
+                        .strafeToLinearHeading(new Vector2d(58,-70), Math.toRadians(-90)) //first row pickup
                         .stopAndAdd(shoot.intakeOff())   //intake off
                         .strafeToLinearHeading(new Vector2d(54,-20), Math.toRadians(25)) // second shot
                         .stopAndAdd(shoot.transferOpen())    //transfer open
                         .stopAndAdd(shoot.intakeFar())     //intake far
                         .waitSeconds(2)      //2 sec delay
                         .stopAndAdd(shoot.transferClose())     //transfer close
-                        .stopAndAdd(shoot.intakeOn())    //intake on
-                        .strafeToLinearHeading(new Vector2d(40,-62), Math.toRadians(0)) //wall pickup
-                        .strafeToLinearHeading(new Vector2d(60,-62), Math.toRadians(0))
-                        .strafeToLinearHeading(new Vector2d(54, -20 ), Math.toRadians(25))
-                        .stopAndAdd(shoot.transferOpen())  //transfer open
-                        .stopAndAdd(shoot.intakeFar())     //intake far//third shot
-                        .waitSeconds(2)
-                        .strafeToLinearHeading(new Vector2d(62,-40), Math.toRadians(-90))
+                        .stopAndAdd(shoot.intakeOn())
+                        .strafeToLinearHeading(new Vector2d(58,-70), Math.toRadians(-90)) //first row pickup
+                        .stopAndAdd(shoot.intakeOff())   //intake off
+                        .strafeToLinearHeading(new Vector2d(54,-20), Math.toRadians(25)) // second shot
+                        .stopAndAdd(shoot.transferOpen())    //transfer open
+                        .stopAndAdd(shoot.intakeFar())     //intake far
+                        .waitSeconds(2)      //2 sec delay
+                        .stopAndAdd(shoot.transferClose())     //transfer close
+                        .stopAndAdd(shoot.intakeOn())
+                        .strafeToLinearHeading(new Vector2d(58,-70), Math.toRadians(-90)) //first row pickup
+                        .stopAndAdd(shoot.intakeOff())   //intake off
+                        .strafeToLinearHeading(new Vector2d(54,-20), Math.toRadians(25)) // second shot
+                        .stopAndAdd(shoot.transferOpen())    //transfer open
+                        .stopAndAdd(shoot.intakeFar())     //intake far
+                        .waitSeconds(2)      //2 sec delay
+                        .stopAndAdd(shoot.transferClose())     //transfer close
+                        .strafeToLinearHeading(new Vector2d(62,-40), Math.toRadians(90))
                         .stopAndAdd(shoot.intakeOff())  //intake off
                         .stopAndAdd(shoot.transferClose())  //transfer close
 

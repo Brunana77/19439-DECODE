@@ -1,16 +1,14 @@
 package org.firstinspires.ftc.teamcode.TeleOp;
 
-import com.acmerobotics.roadrunner.ftc.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.PinpointDrive;
 import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.mechanisms.LM3Shooter;
 
-@TeleOp(name = "LM3 DECODE BLUE")
-public class LM3DECODEBLUE extends OpMode {
+@TeleOp(name = "LQT Blue")
+public class LQTBLUE extends OpMode {
 
     /* ================= HARDWARE ================= */
     private final Drivetrain drivetrain = new Drivetrain();
@@ -20,13 +18,13 @@ public class LM3DECODEBLUE extends OpMode {
     private final LM3Shooter shooter = new LM3Shooter();
 
     /* ================= HEADING LOCK TUNING ================= */
-    private static final double FAR_HEADING_DEG = 115;
+    private static final double FAR_HEADING_DEG = 122.5;
     private static final double CLOSE_HEADING_DEG = 150;
     private static final double HEADING_KP = 1.5;
-    private static final double HEADING_KD = 0.0;
+    private static final double HEADING_KD = 0.1;
 
-    private static final double MAX_TURN = 1.0;
-    private static final double DEADZONE_RAD = Math.toRadians(0.5);
+    private static final double MAX_TURN = 1;
+    private static final double DEADZONE_RAD = Math.toRadians(0.25);
     private static final double MIN_DT = 0.01;
     /* ====================================================== */
 
@@ -156,8 +154,11 @@ public class LM3DECODEBLUE extends OpMode {
             shooter.intakeOut();
         }
 
-        if (gamepad1.dpad_down) {
+        if (gamepad1.a) {
             shooter.brakedown();
+        }
+        else {
+            shooter.brakeup();
         }
 
 

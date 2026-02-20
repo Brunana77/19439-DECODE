@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.mechanisms;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
-import com.acmerobotics.roadrunner.ftc.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -31,16 +30,18 @@ public class LM3Shooter {
     // GoBILDA 6000 RPM motor
     public static final double TICKS_PER_REV = 28;
 
-    public static double farRPM = 4400;
+    public static double farRPM = 4460;
     public static double midRPM = 3850;
     public static double closeRPM = 3500;
 
     private DcMotorEx flwL;
     private DcMotorEx flwR;
-    private DcMotor intake;
+    private DcMotor intakeL;
     private Servo left;
     private Servo right;
     private Servo brake;
+
+    private DcMotor intakeR;
 
 
 
@@ -49,7 +50,8 @@ public class LM3Shooter {
     private final FtcDashboard dashboard = FtcDashboard.getInstance();
 
     public void init(HardwareMap hwMap) {
-        intake = hwMap.get(DcMotor.class, "intake");
+        intakeL = hwMap.get(DcMotor.class, "intake");
+        intakeR = hwMap.get(DcMotor.class, "intakeR");
         left = hwMap.get(Servo.class, "left");
         right = hwMap.get(Servo.class, "right");
         flwL = hwMap.get(DcMotorEx.class, "flwL");
@@ -58,13 +60,14 @@ public class LM3Shooter {
 
         flwL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         flwR.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        intakeL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         flwR.setDirection(DcMotorSimple.Direction.REVERSE);
         flwL.setDirection(DcMotorSimple.Direction.FORWARD);
         right.setDirection(Servo.Direction.REVERSE);
-        intake.setDirection(DcMotorSimple.Direction.REVERSE);
-        brake.setDirection( Servo.Direction.REVERSE);
+        intakeL.setDirection(DcMotorSimple.Direction.FORWARD);
+        intakeR.setDirection(DcMotorSimple.Direction.REVERSE );
+        brake.setDirection( Servo.Direction.FORWARD);
 
         left.scaleRange(0.5, 1.0);
         right.scaleRange(0.5, 1.0);
@@ -130,14 +133,15 @@ public class LM3Shooter {
     }
 
     // ========== Intake ==========
-    public void setIntake(double power) {
-        intake.setPower(power);
+    public void setIntakeL(double power) {
+        intakeL.setPower(power);
+        intakeR.setPower(power);
     }
-    public void intakeOn() { setIntake(1.0); }
-    public void intakeOff() { setIntake(0.0); }
-    public void intakeOut() { setIntake(-1.0); }
+    public void intakeOn() { setIntakeL(1.0); }
+    public void intakeOff() { setIntakeL(0.0); }
+    public void intakeOut() { setIntakeL(-1.0); }
 
-    public void intakeFar () { setIntake(0.5);}
+    public void intakeFar () { setIntakeL(0.5);}
 
     // ========== Transfer Servos ==========
     public void setTransfers(double pos) {
@@ -148,9 +152,9 @@ public class LM3Shooter {
     public void transferClose() { setTransfers(0); }
 
     // ========== Brake ==========
-    public void brakedown() { brake.setPosition(1); }
+    public void brakedown() { brake.setPosition(0.8); }
 
-    public void brakeup() { brake.setPosition(0.5); }
+    public void brakeup() { brake.setPosition(0.6); }
 
     // ========== Presets ==========
     public void setFarShot() {

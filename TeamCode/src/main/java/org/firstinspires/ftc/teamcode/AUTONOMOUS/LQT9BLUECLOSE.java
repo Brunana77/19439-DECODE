@@ -10,7 +10,6 @@ import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -22,9 +21,9 @@ import org.firstinspires.ftc.teamcode.MecanumDrive;
 import org.firstinspires.ftc.teamcode.PinpointDrive;
 
 @Config
-@Autonomous(name = "LM3 Blue Close", group = "Autonomous")
+@Autonomous(name = "LQT 9 Blue Close", group = "Autonomous")
 
-public class lm3blueCLOSE extends LinearOpMode {
+public class LQT9BLUECLOSE extends LinearOpMode {
 
 public static class ShooterIntake {
 
@@ -51,7 +50,7 @@ public static class ShooterIntake {
     // ================= RPM Presets =================
     public static double farRPM   = 4400;
     public static double midRPM   = 3850;
-    public static double closeRPM = 3400;
+    public static double closeRPM = 3500;
 
 
     private double targetRPM = 0;
@@ -257,17 +256,17 @@ public static class ShooterIntake {
                             .stopAndAdd(shoot.intakeOn())
                             .stopAndAdd(shoot.transferOpen())//intake on plus transfer open
                             .waitSeconds(.5)
-                            .stopAndAdd(shoot.transferClose())
-                            .setTangent(0)
-                            .splineToLinearHeading(new Pose2d(34,-21, Math.toRadians(270)), Math.toRadians(270)) //third row pickup
+                           // .stopAndAdd(shoot.transferClose())
+                            //.setTangent(0)
+                            //.splineToLinearHeading(new Pose2d(34,-21, Math.toRadians(270)), Math.toRadians(270)) //third row pickup
                             //transfer close
-                            .strafeToLinearHeading(new Vector2d(34,-50  ), Math.toRadians(270))
-                            .stopAndAdd(shoot.intakeOff())  //intake off
-                            .setTangent(90)
-                            .splineToLinearHeading(new Pose2d(-33,-12, Math.toRadians(60)), Math.toRadians(180)) //FOURTH SHOT
-                            .stopAndAdd(shoot.intakeOn())
-                            .stopAndAdd(shoot.transferOpen())//intake on plus transfer open
-                            .waitSeconds(.5)
+                            //.strafeToLinearHeading(new Vector2d(34,-50  ), Math.toRadians(270))
+                            //.stopAndAdd(shoot.intakeOff())  //intake off
+                            //.setTangent(90)
+                            //.splineToLinearHeading(new Pose2d(-33,-12, Math.toRadians(60)), Math.toRadians(180)) //FOURTH SHOT
+                            //.stopAndAdd(shoot.intakeOn())
+                            //.stopAndAdd(shoot.transferOpen())//intake on plus transfer open
+                            //.waitSeconds(.5)
                             .strafeToLinearHeading(new Vector2d(-52,-16), Math.toRadians(90))
                             .stopAndAdd(shoot.intakeOff())
                             .stopAndAdd(shoot.transferClose())

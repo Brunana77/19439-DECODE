@@ -7,21 +7,21 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.mechanisms.LM3Shooter;
 
-@TeleOp(name = "LM3 DECODE RED")
-public class LM3DECODERED extends OpMode {
+@TeleOp(name = "LQT Red")
+public class LQTRED extends OpMode {
 
     /* ================= HARDWARE ================= */
     private final Drivetrain drivetrain = new Drivetrain();
     private final LM3Shooter shooter = new LM3Shooter();
 
     /* ================= HEADING LOCK TUNING ================= */
-    private static final double FAR_HEADING_DEG = 210;
-    private static final double CLOSE_HEADING_DEG = 245;
+    private static final double FAR_HEADING_DEG = 237.5;
+    private static final double CLOSE_HEADING_DEG = 210 ;
     private static final double HEADING_KP = 1.5;
-    private static final double HEADING_KD = 0.0;
+    private static final double HEADING_KD = 0.1;
 
     private static final double MAX_TURN = 1.0;
-    private static final double DEADZONE_RAD = Math.toRadians(0.5);
+    private static final double DEADZONE_RAD = Math.toRadians(0.25);
     private static final double MIN_DT = 0.01;
     /* ====================================================== */
 
@@ -151,8 +151,11 @@ public class LM3DECODERED extends OpMode {
             shooter.intakeOut();
         }
 
-        if (gamepad1.dpad_down) {
+        if (gamepad1.a) {
             shooter.brakedown();
+        }
+        else {
+            shooter.brakeup();
         }
 
 
