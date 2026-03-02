@@ -18,9 +18,9 @@ public class LQTBLUE extends OpMode {
     private final LM3Shooter shooter = new LM3Shooter();
 
     /* ================= HEADING LOCK TUNING ================= */
-    private static final double FAR_HEADING_DEG = 122.5;
-    private static final double CLOSE_HEADING_DEG = 150;
-    private static final double HEADING_KP = 1.5;
+    private static final double FAR_HEADING_DEG = 120 ;
+    private static final double CLOSE_HEADING_DEG = 135;
+    private static final double HEADING_KP = 1.7;
     private static final double HEADING_KD = 0.1;
 
     private static final double MAX_TURN = 1;
@@ -66,8 +66,8 @@ public class LQTBLUE extends OpMode {
         double rotY = strafe * Math.sin(-headingRad) + forward * Math.cos(-headingRad);
 
         /* ================= HEADING LOCK ================= */
-        boolean driveHeadingLock = gamepad1.right_bumper;
-        boolean shootHeadingLock = gamepad1.left_bumper;
+        boolean driveHeadingLock = gamepad1.left_bumper;
+        boolean shootHeadingLock = gamepad1.right_bumper;
 
         boolean headingLock = driveHeadingLock || shootHeadingLock;
 

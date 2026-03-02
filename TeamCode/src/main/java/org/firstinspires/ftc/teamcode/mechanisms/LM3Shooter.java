@@ -13,10 +13,10 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class LM3Shooter {
 
     // ================= Dashboard Tunable PIDF =================
-    public static double kP = 30;
+    public static double kP = 40;
     public static double kI = 0.01;
     public static double kD = 4;
-    public static double kF = 12.5;
+    public static double kF = 14.5;
 
     // ================= Flywheel Ready Detection =================
     public static double READY_TOLERANCE_RPM = 100;
@@ -30,9 +30,9 @@ public class LM3Shooter {
     // GoBILDA 6000 RPM motor
     public static final double TICKS_PER_REV = 28;
 
-    public static double farRPM = 4460;
-    public static double midRPM = 3850;
-    public static double closeRPM = 3500;
+    public static double farRPM = 4250;
+    public static double midRPM = 0;
+    public static double closeRPM = 3700;
 
     private DcMotorEx flwL;
     private DcMotorEx flwR;
@@ -142,6 +142,8 @@ public class LM3Shooter {
     public void intakeOut() { setIntakeL(-1.0); }
 
     public void intakeFar () { setIntakeL(0.5);}
+
+    public void intakeClose () { setIntakeL(0.75);}
 
     // ========== Transfer Servos ==========
     public void setTransfers(double pos) {

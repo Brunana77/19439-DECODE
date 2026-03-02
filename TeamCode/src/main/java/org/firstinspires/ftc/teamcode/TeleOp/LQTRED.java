@@ -15,10 +15,10 @@ public class LQTRED extends OpMode {
     private final LM3Shooter shooter = new LM3Shooter();
 
     /* ================= HEADING LOCK TUNING ================= */
-    private static final double FAR_HEADING_DEG = 237.5;
-    private static final double CLOSE_HEADING_DEG = 210 ;
-    private static final double HEADING_KP = 1.5;
-    private static final double HEADING_KD = 0.1;
+    private static final double FAR_HEADING_DEG = 242.5;
+    private static final double CLOSE_HEADING_DEG = 225 ;
+    private static final double HEADING_KP = 1.7;
+    private static final double HEADING_KD = 0.1 ;
 
     private static final double MAX_TURN = 1.0;
     private static final double DEADZONE_RAD = Math.toRadians(0.25);
@@ -120,7 +120,7 @@ public class LQTRED extends OpMode {
         if (gamepad2.left_bumper) {
             shooter.intakeOn();
         } else if (gamepad2.dpad_down) {
-            shooter.intakeOn();
+            shooter.intakeClose();
             shooter.transferOpen();
          }
         else if (gamepad2.dpad_up) {

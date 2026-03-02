@@ -21,15 +21,17 @@ import org.firstinspires.ftc.teamcode.MecanumDrive;
 import org.firstinspires.ftc.teamcode.PinpointDrive;
 
 @Config
-@Autonomous(name = "LQT Blue Far Cycle", group = "Autonomous")
+@Autonomous(name = "STATES 12 Blue Far CYCLE", group = "Autonomous")
 
-public class LQTBLUEFARCYCLE extends LinearOpMode {
+public class STATES12BLUEFARCYCLE extends LinearOpMode {
 
     public static class ShooterIntake {
 
         private final DcMotorEx flwL;
         private final DcMotorEx flwR;
-        private final DcMotor intake;
+        private final DcMotor intakeL;
+
+        private final DcMotor intakeR;
 
         private final Servo leftTrans;
         private final Servo rightTrans;
@@ -38,10 +40,10 @@ public class LQTBLUEFARCYCLE extends LinearOpMode {
 
         // PIDF
         // ================= PIDF =================
-        public static double kP = 30;
+        public static double kP = 35;
         public static double kI = 0.01;
         public static double kD = 4;
-        public static double kF = 12.5;
+        public static double kF = 13.5;
 
         // ================= Encoder =================
         public static double TICKS_PER_REV = 28;
@@ -58,7 +60,8 @@ public class LQTBLUEFARCYCLE extends LinearOpMode {
         public ShooterIntake(HardwareMap hwMap) {
             flwL = hwMap.get(DcMotorEx.class, "flwL");
             flwR = hwMap.get(DcMotorEx.class, "flwR");
-            intake = hwMap.get(DcMotor.class, "intake");
+            intakeL = hwMap.get(DcMotor.class, "intake");
+            intakeR = hwMap.get(DcMotor.class, "intakeR");
 
             leftTrans = hwMap.get(Servo.class, "left");
             rightTrans = hwMap.get(Servo.class, "right");
@@ -68,7 +71,7 @@ public class LQTBLUEFARCYCLE extends LinearOpMode {
             flwR.setDirection(DcMotorSimple.Direction.REVERSE);
             rightTrans.setDirection(Servo.Direction.REVERSE);
 
-            intake.setDirection(DcMotorSimple.Direction.REVERSE);
+            intakeR.setDirection(DcMotorSimple.Direction.REVERSE);
 
             // match your LM3Shooter setup
             brake.setDirection(Servo.Direction.REVERSE);
@@ -159,7 +162,8 @@ public class LQTBLUEFARCYCLE extends LinearOpMode {
         public class IntakeOn implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket p) {
-                intake.setPower(1.0);
+                intakeL.setPower(1.0);
+                intakeR.setPower(1.0);
                 return false;
             }
         }
@@ -169,7 +173,8 @@ public class LQTBLUEFARCYCLE extends LinearOpMode {
         public class IntakeFar implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket p) {
-                intake.setPower(.5);
+                intakeL.setPower(.5);
+                intakeR.setPower(.5);
                 return false;
             }
         }
@@ -181,7 +186,8 @@ public class LQTBLUEFARCYCLE extends LinearOpMode {
         public class IntakeOff implements Action {
             @Override
             public boolean run(@NonNull TelemetryPacket p) {
-                intake.setPower(0);
+                intakeL.setPower(0);
+                intakeR.setPower(0);
                 return false;
             }
         }
@@ -240,16 +246,29 @@ public class LQTBLUEFARCYCLE extends LinearOpMode {
                         .strafeToLinearHeading(new Vector2d(54,-20), Math.toRadians(25)) //first shot
                         .stopAndAdd(shoot.transferOpen())   //transfer open
                         .stopAndAdd(shoot.intakeFar())   //intake far
-                        .waitSeconds(2)    //wait 2sec
+                        .waitSeconds(.5)    //wait 2sec
                         .stopAndAdd(shoot.intakeOn())     //intake on
                         .stopAndAdd(shoot.transferClose())    //transfer close
-                        .setTangent(180)
-                        .strafeToLinearHeading(new Vector2d(58,-70), Math.toRadians(-90)) //first row pickup
+                        .strafeToLinearHeading(new Vector2d(12,-25), Math.toRadians(270))
+                        .strafeToLinearHeading(new Vector2d(12,-70), Math.toRadians(270))
+
+                        .strafeToLinearHeading(new Vector2d(12,-50), Math.toRadians(270))
+
                         .stopAndAdd(shoot.intakeOff())   //intake off
                         .strafeToLinearHeading(new Vector2d(54,-20), Math.toRadians(25)) // second shot
                         .stopAndAdd(shoot.transferOpen())    //transfer open
                         .stopAndAdd(shoot.intakeFar())     //intake far
-                        .waitSeconds(2)      //2 sec delay
+                        .waitSeconds(.5)      //2 sec delay
+                        .stopAndAdd(shoot.transferClose())     //transfer close
+                        .stopAndAdd(shoot.intakeOn())
+                        .strafeToLinearHeading(new Vector2d(38,-21), Math.toRadians(270))
+                        .strafeToLinearHeading(new Vector2d(38,-70  ), Math.toRadians(270))
+
+                        .stopAndAdd(shoot.intakeOff())   //intake off
+                        .strafeToLinearHeading(new Vector2d(54,-20), Math.toRadians(25)) // second shot
+                        .stopAndAdd(shoot.transferOpen())    //transfer open
+                        .stopAndAdd(shoot.intakeFar())     //intake far
+                        .waitSeconds(.5)      //2 sec delay
                         .stopAndAdd(shoot.transferClose())     //transfer close
                         .stopAndAdd(shoot.intakeOn())
                         .strafeToLinearHeading(new Vector2d(58,-70), Math.toRadians(-90)) //first row pickup
@@ -257,7 +276,7 @@ public class LQTBLUEFARCYCLE extends LinearOpMode {
                         .strafeToLinearHeading(new Vector2d(54,-20), Math.toRadians(25)) // second shot
                         .stopAndAdd(shoot.transferOpen())    //transfer open
                         .stopAndAdd(shoot.intakeFar())     //intake far
-                        .waitSeconds(2)      //2 sec delay
+                        .waitSeconds(.5)      //2 sec delay
                         .stopAndAdd(shoot.transferClose())     //transfer close
                         .stopAndAdd(shoot.intakeOn())
                         .strafeToLinearHeading(new Vector2d(58,-70), Math.toRadians(-90)) //first row pickup
@@ -265,9 +284,17 @@ public class LQTBLUEFARCYCLE extends LinearOpMode {
                         .strafeToLinearHeading(new Vector2d(54,-20), Math.toRadians(25)) // second shot
                         .stopAndAdd(shoot.transferOpen())    //transfer open
                         .stopAndAdd(shoot.intakeFar())     //intake far
-                        .waitSeconds(2)      //2 sec delay
+                        .waitSeconds(.5)      //2 sec delay
                         .stopAndAdd(shoot.transferClose())     //transfer close
-                        .strafeToLinearHeading(new Vector2d(62,-40), Math.toRadians(90))
+                        .stopAndAdd(shoot.intakeOn())
+                        .strafeToLinearHeading(new Vector2d(58,-70), Math.toRadians(-90)) //first row pickup
+                        .stopAndAdd(shoot.intakeOff())   //intake off
+                        .strafeToLinearHeading(new Vector2d(54,-20), Math.toRadians(25)) // second shot
+                        .stopAndAdd(shoot.transferOpen())    //transfer open
+                        .stopAndAdd(shoot.intakeFar())     //intake far
+                        .waitSeconds(.5)      //2 sec delay
+                        .stopAndAdd(shoot.transferClose())     //transfer close
+                        .strafeToLinearHeading(new Vector2d(62,-45), Math.toRadians(90))
                         .stopAndAdd(shoot.intakeOff())  //intake off
                         .stopAndAdd(shoot.transferClose())  //transfer close
 

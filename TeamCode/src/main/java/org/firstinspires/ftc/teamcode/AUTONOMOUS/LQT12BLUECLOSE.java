@@ -29,8 +29,8 @@ public static class ShooterIntake {
 
     private final DcMotorEx flwL;
     private final DcMotorEx flwR;
-    private final DcMotor intake;
-
+    private final DcMotor intakeL;
+    private final DcMotor intakeR;
     private final Servo leftTrans;
     private final Servo rightTrans;
 
@@ -39,10 +39,10 @@ public static class ShooterIntake {
 
     // PIDF
     // ================= PIDF =================
-    public static double kP = 30;
+    public static double kP = 40;
     public static double kI = 0.01;
     public static double kD = 4;
-    public static double kF = 12.5;
+    public static double kF = 14.5;
 
     // ================= Encoder =================
     public static double TICKS_PER_REV = 28;
@@ -50,7 +50,7 @@ public static class ShooterIntake {
     // ================= RPM Presets =================
     public static double farRPM   = 4400;
     public static double midRPM   = 3850;
-    public static double closeRPM = 3500;
+    public static double closeRPM = 3700;
 
 
     private double targetRPM = 0;
@@ -58,7 +58,8 @@ public static class ShooterIntake {
     public ShooterIntake(HardwareMap hwMap) {
         flwL = hwMap.get(DcMotorEx.class, "flwL");
         flwR = hwMap.get(DcMotorEx.class, "flwR");
-        intake = hwMap.get(DcMotor.class, "intake");
+        intakeL = hwMap.get(DcMotor.class, "intake");
+        intakeR = hwMap.get(DcMotor.class, "intakeR");
 
         leftTrans = hwMap.get(Servo.class, "left");
         rightTrans = hwMap.get(Servo.class, "right");
@@ -68,7 +69,7 @@ public static class ShooterIntake {
         flwR.setDirection(DcMotorSimple.Direction.REVERSE);
         rightTrans.setDirection(Servo.Direction.REVERSE);
 
-        intake.setDirection(DcMotorSimple.Direction.REVERSE);
+        intakeR.setDirection(DcMotorSimple.Direction.REVERSE);
 
         // match your LM3Shooter setup
         brake.setDirection(Servo.Direction.REVERSE);
@@ -161,17 +162,30 @@ public static class ShooterIntake {
     public class IntakeOn implements Action {
         @Override
         public boolean run(@NonNull TelemetryPacket p) {
-            intake.setPower(1.0);
+            intakeL.setPower(1.0);
+            intakeR.setPower(1.0);
             return false;
         }
     }
 
     public Action intakeOn() { return new IntakeOn(); }
 
+    public class IntakeClose implements Action {
+        @Override
+        public boolean run(@NonNull TelemetryPacket p) {
+            intakeL.setPower(.6);
+            intakeR.setPower(.6);
+            return false;
+        }
+    }
+
+    public Action intakeClose() { return new IntakeClose(); }
+
     public class IntakeOff implements Action {
         @Override
         public boolean run(@NonNull TelemetryPacket p) {
-            intake.setPower(0);
+            intakeL.setPower(0);
+            intakeR.setPower(0);
             return false;
         }
     }
@@ -228,13 +242,15 @@ public static class ShooterIntake {
                     drive.actionBuilder (new Pose2d(-55,-44,Math.toRadians(50)))
                             .stopAndAdd(shoot.closeShot())  // turn on shooter
                             .setTangent(45)
-                            .splineToLinearHeading(new Pose2d(-33,-12, Math.toRadians(60)), Math.toRadians(45))
-                            .waitSeconds(.25)
-                            .stopAndAdd(shoot.intakeOn())   //turn on intake, plus open transfer
-                            .stopAndAdd(shoot.transferOpen())
+                            .splineToLinearHeading(new Pose2d(-15,-12, Math.toRadians(45)), Math.toRadians(45))
                             .waitSeconds(.5)
-                            .setTangent(0)
-                            .splineToLinearHeading(new Pose2d(-12,-21, Math.toRadians(270)), Math.toRadians(270))//first row pickup
+                            .stopAndAdd(shoot.intakeClose())   //turn on intake, plus open transfer
+                            .stopAndAdd(shoot.transferOpen())
+                            .waitSeconds(.75)
+                            .stopAndAdd(shoot.intakeOn())
+                            .setTangent(90)
+                            .stopAndAdd(shoot.transferClose())   //close transfer
+                            .splineToLinearHeading(new Pose2d(-12,-25, Math.toRadians(270)), Math.toRadians(270))//first row pickup
                             .stopAndAdd(shoot.transferClose())   //close transfer
                             .strafeToLinearHeading(new Vector2d(-12,-45), Math.toRadians(270))
                             .setTangent(90)
@@ -242,31 +258,34 @@ public static class ShooterIntake {
                             .stopAndAdd(shoot.intakeOff())  //intake off
                             .strafeToLinearHeading(new Vector2d(-5,-50), Math.toRadians(0)) //CLEAR
                             .setTangent(Math.toRadians(90))
-                            .splineToLinearHeading(new Pose2d(-33,-12, Math.toRadians(60)), Math.toRadians(180))//SECOND SHOT
-                            .stopAndAdd(shoot.intakeOn())
+                            .splineToLinearHeading(new Pose2d(-15,-15, Math.toRadians(45)), Math.toRadians(180))//SECOND SHOT
+                            .stopAndAdd(shoot.intakeClose())
                             .stopAndAdd(shoot.transferOpen())//intake on  plus transfer open
-                            .waitSeconds(.5)
+                            .waitSeconds(.75)
                             .stopAndAdd(shoot.transferClose())
+                            .stopAndAdd(shoot.intakeOn())
                             .setTangent(0)
-                            .splineToLinearHeading(new Pose2d(12,-21, Math.toRadians(270)), Math.toRadians(270))//second row pickup//transfer close
+                            .splineToLinearHeading(new Pose2d(12,-25, Math.toRadians(270)), Math.toRadians(270))//second row pickup//transfer close
                             .strafeToLinearHeading(new Vector2d(12,-50), Math.toRadians(270))
                             .stopAndAdd(shoot.intakeOff())    //intake off
                             .setTangent(90)
-                            .splineToLinearHeading(new Pose2d(-33,-12, Math.toRadians(60)), Math.toRadians(180))//THIRD SHOT
-                            .stopAndAdd(shoot.intakeOn())
+                            .splineToLinearHeading(new Pose2d(-15,-12, Math.toRadians(45)), Math.toRadians(180))//THIRD SHOT
+                            .stopAndAdd(shoot.intakeClose())
                             .stopAndAdd(shoot.transferOpen())//intake on plus transfer open
-                            .waitSeconds(.5)
+                            .waitSeconds(.75)
                             .stopAndAdd(shoot.transferClose())
+                            .stopAndAdd(shoot.intakeOn())
                             .setTangent(0)
-                            .splineToLinearHeading(new Pose2d(34,-21, Math.toRadians(270)), Math.toRadians(270)) //third row pickup
+                            .splineToLinearHeading(new Pose2d(34,-25, Math.toRadians(270)), Math.toRadians(270)) //third row pickup
                             //transfer close
                             .strafeToLinearHeading(new Vector2d(34,-50  ), Math.toRadians(270))
                             .stopAndAdd(shoot.intakeOff())  //intake off
                             .setTangent(90)
-                            .splineToLinearHeading(new Pose2d(-33,-12, Math.toRadians(60)), Math.toRadians(180)) //FOURTH SHOT
-                            .stopAndAdd(shoot.intakeOn())
+                            .splineToLinearHeading(new Pose2d(-15,-12, Math.toRadians(45)), Math.toRadians(180)) //FOURTH SHOT
+                            .stopAndAdd(shoot.intakeClose())
                             .stopAndAdd(shoot.transferOpen())//intake on plus transfer open
-                            .waitSeconds(.5)
+                            .waitSeconds(.75)
+                            .stopAndAdd(shoot.intakeOn())
                             .strafeToLinearHeading(new Vector2d(-52,-16), Math.toRadians(90))
                             .stopAndAdd(shoot.intakeOff())
                             .stopAndAdd(shoot.transferClose())
